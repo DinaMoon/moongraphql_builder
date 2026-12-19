@@ -1,6 +1,6 @@
 [package]
 name = "moongraphql_builder"
-version = "0.1.1"
+version = "0.1.2"
 authors = ["DinaMoon"]
 edition = "2024"
 description = "Type-state GraphQL query and selector builder with compile-time AST deduplication, complexity budgeting, and Project Fluent i18n."
@@ -20,7 +20,7 @@ rustdoc-args = ["--cfg", "docsrs", "--document-private-items"]
 [features]
 default = ["tokio"]
 # Enables Task-Local locale context storage via Tokio
-tokio = ["dep:tokio"]
+tokio = ["dep:tokio", "mooni18n/tokio"]
 
 [dependencies]
 # Serialization & Deserialization
@@ -33,11 +33,8 @@ thiserror = "2.0"
 # Diagnostic Logging
 log = { version = "0.4", features = ["std"] }
 
-# Internationalization & Localization (Mozilla Project Fluent)
-fluent = "0.17"
-intl-memoizer = "0.5"
-unic-langid = "0.9"
-sys-locale = "0.3"
+# Internationalization & Localization (powered by mooni18n / Project Fluent)
+mooni18n = { version = "0.1", path = "../mooni18n", default-features = false, features = ["sys-locale", "log"] }
 
 # Asynchronous Utilities & Task-Local Contexts
 tokio = { version = "1.53", features = ["rt", "macros"], optional = true }
